@@ -42,12 +42,14 @@ The following attributes are exported:
 * `ram` - The amount of memory available on the server in MB.
 * `disk` - The description of the disk(s) on the server.
 * `main_ip` - The server's main IP address.
+* `internal_ip` - The private IP of the server if it is attached to a VPC.
 * `cpu_count` - The number of CPUs available on the server.
 * `location` - The location of the server.
 * `region` - The region ID of the server.
 * `default_password` - The server's default password.
 * `date_created` - The date the server was added to your Vultr account.
-* `status` - The status of the server's subscription.
+* `status` - The status of the server (active, pending or suspended).
+* `power_status` - The power status of the server (running or stopped).
 * `netmask_v4` - The server's IPv4 netmask.
 * `gateway_v4` - The server's IPv4 gateway.
 * `plan` - The server's plan ID.
@@ -61,3 +63,7 @@ The following attributes are exported:
 * `image_id` - The Marketplace ID for this application.
 * `snapshot_id` - The ID of the Vultr snapshot that the server was restored from.
 * `vpc_id` - The ID of the VPC which is attached to the bare metal server.
+* `rescue_mode` - Whether or not the server is currently in rescue mode.
+* `allowed_bandwidth` - The monthly bandwidth quota in gigabytes.
+* `vserial` - The vSerial SSH destination to access the bare metal's console. Use with `sh -i {private-key} {vserial}`.
+

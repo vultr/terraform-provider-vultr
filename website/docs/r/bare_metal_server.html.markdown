@@ -73,12 +73,14 @@ The following attributes are exported:
 * `ram` - The amount of memory available on the server in MB.
 * `disk` - The description of the disk(s) on the server.
 * `main_ip` - The server's main IP address.
+* `internal_ip` - The private IP of the server if it is attached to a VPC.
 * `cpu_count` - The number of CPUs available on the server.
 * `default_password` - The server's default password.
 * `date_created` - The date the server was added to your Vultr account.
 * `netmask_v4` - The server's IPv4 netmask.
 * `gateway_v4` - The server's IPv4 gateway.
-* `status` - The status of the server's subscription.
+* `status` - The status of the server (active, pending or suspended).
+* `power_status` - The power status of the server (running or stopped).
 * `v6_network` - The IPv6 subnet.
 * `v6_main_ip` - The main IPv6 network address.
 * `v6_network_size` - The IPv6 network size in bits.
@@ -99,6 +101,9 @@ The following attributes are exported:
 * `label` - A label for the server.
 * `mac_address` - The MAC address associated with the server.
 * `user_scheme` - The scheme used for the default user (linux servers only). 
+* `rescue_mode` - Whether or not the server is currently in rescue mode.
+* `allowed_bandwidth` - The monthly bandwidth quota in gigabytes.
+* `vserial` - The vSerial SSH destination to access the bare metal's console. Use with `sh -i {private-key} {vserial}`.
 
 
 ## Import

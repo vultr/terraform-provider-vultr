@@ -154,6 +154,10 @@ func resourceVultrBareMetalServer() *schema.Resource {
 				Type:     schema.TypeString,
 				Computed: true,
 			},
+			"internal_ip": {
+				Type:     schema.TypeString,
+				Computed: true,
+			},
 			"cpu_count": {
 				Type:     schema.TypeInt,
 				Computed: true,
@@ -169,6 +173,14 @@ func resourceVultrBareMetalServer() *schema.Resource {
 			},
 			"status": {
 				Type:     schema.TypeString,
+				Computed: true,
+			},
+			"power_status": {
+				Type:     schema.TypeString,
+				Computed: true,
+			},
+			"rescue_mode": {
+				Type:     schema.TypeBool,
 				Computed: true,
 			},
 			"netmask_v4": {
@@ -191,7 +203,15 @@ func resourceVultrBareMetalServer() *schema.Resource {
 				Type:     schema.TypeInt,
 				Computed: true,
 			},
+			"vserial": {
+				Type:     schema.TypeString,
+				Computed: true,
+			},
 			"mac_address": {
+				Type:     schema.TypeInt,
+				Computed: true,
+			},
+			"allowed_bandwidth": {
 				Type:     schema.TypeInt,
 				Computed: true,
 			},
@@ -339,6 +359,9 @@ func resourceVultrBareMetalServerRead(ctx context.Context, d *schema.ResourceDat
 	if err := d.Set("main_ip", bms.MainIP); err != nil {
 		return diag.Errorf("unable to set resource bare_metal_server `main_ip` read value: %v", err)
 	}
+	if err := d.Set("internal_ip", bms.InternalIP); err != nil {
+		return diag.Errorf("unable to set resource bare_metal_server `internal_ip` read value: %v", err)
+	}
 	if err := d.Set("cpu_count", bms.CPUCount); err != nil {
 		return diag.Errorf("unable to set resource bare_metal_server `cpu_count` read value: %v", err)
 	}
@@ -353,6 +376,12 @@ func resourceVultrBareMetalServerRead(ctx context.Context, d *schema.ResourceDat
 	}
 	if err := d.Set("status", bms.Status); err != nil {
 		return diag.Errorf("unable to set resource bare_metal_server `status` read value: %v", err)
+	}
+	if err := d.Set("power_status", bms.PowerStatus); err != nil {
+		return diag.Errorf("unable to set resource bare_metal_server `power_status` read value: %v", err)
+	}
+	if err := d.Set("rescue_mode", bms.RescueMode); err != nil {
+		return diag.Errorf("unable to set resource bare_metal_server `rescue_mode` read value: %v", err)
 	}
 	if err := d.Set("netmask_v4", bms.NetmaskV4); err != nil {
 		return diag.Errorf("unable to set resource bare_metal_server `netmask_v4` read value: %v", err)
@@ -395,6 +424,12 @@ func resourceVultrBareMetalServerRead(ctx context.Context, d *schema.ResourceDat
 	}
 	if err := d.Set("user_scheme", bms.UserScheme); err != nil {
 		return diag.Errorf("unable to set resource bare_metal_server `user_scheme` read value: %v", err)
+	}
+	if err := d.Set("vserial", bms.VSerial); err != nil {
+		return diag.Errorf("unable to set resource bare_metal_server `vserial` read value: %v", err)
+	}
+	if err := d.Set("allowed_bandwidth", bms.AllowedBandwidth); err != nil {
+		return diag.Errorf("unable to set resource bare_metal_server `allowed_bandwidth` read value: %v", err)
 	}
 
 	if _, udOK := d.GetOk("user_data"); udOK {
