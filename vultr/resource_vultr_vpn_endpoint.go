@@ -214,7 +214,7 @@ func resourceVultrVPNEndpointRead(ctx context.Context, d *schema.ResourceData, m
 		return diag.Errorf("unable to set resource vpn endpoint `date_created` read value: %v", err)
 	}
 
-	if err := d.Set("date_updated", endpoint.DateCreated); err != nil {
+	if err := d.Set("date_updated", endpoint.DateUpdated); err != nil {
 		return diag.Errorf("unable to set resource vpn endpoint `date_updated` read value: %v", err)
 	}
 
