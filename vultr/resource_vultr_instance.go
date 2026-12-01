@@ -359,7 +359,7 @@ func resourceVultrInstanceCreate(ctx context.Context, d *schema.ResourceData, me
 		FirewallGroupID:   d.Get("firewall_group_id").(string),
 		ScriptID:          d.Get("script_id").(string),
 		IPXEChainURL:      d.Get("ipxe_chain_url").(string),
-		ReservedIPv4:      d.Get("reserved_ip_id").(string),
+		ReservedIPV4:      d.Get("reserved_ip_id").(string),
 		Region:            d.Get("region").(string),
 		Plan:              d.Get("plan").(string),
 		UserScheme:        d.Get("user_scheme").(string),
@@ -398,7 +398,7 @@ func resourceVultrInstanceCreate(ctx context.Context, d *schema.ResourceData, me
 
 	switch osOption {
 	case "os_id":
-		req.OsID = osID.(int)
+		req.OSID = osID.(int)
 	case "app_id":
 		req.AppID = appID.(int)
 	case "image_id":
@@ -495,7 +495,7 @@ func resourceVultrInstanceRead(ctx context.Context, d *schema.ResourceData, meta
 		return diag.Errorf("error getting instance (%s): %v", d.Id(), err)
 	}
 
-	if err := d.Set("os", instance.Os); err != nil {
+	if err := d.Set("os", instance.OS); err != nil {
 		return diag.Errorf("unable to set resource instance `os` read value: %v", err)
 	}
 	if err := d.Set("ram", instance.RAM); err != nil {
@@ -558,7 +558,7 @@ func resourceVultrInstanceRead(ctx context.Context, d *schema.ResourceData, meta
 	if err := d.Set("plan", instance.Plan); err != nil {
 		return diag.Errorf("unable to set resource instance `plan` read value: %v", err)
 	}
-	if err := d.Set("os_id", instance.OsID); err != nil {
+	if err := d.Set("os_id", instance.OSID); err != nil {
 		return diag.Errorf("unable to set resource instance `os_id` read value: %v", err)
 	}
 	if err := d.Set("app_id", instance.AppID); err != nil {

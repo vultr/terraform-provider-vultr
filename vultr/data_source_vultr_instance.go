@@ -206,7 +206,7 @@ func dataSourceVultrInstanceRead(ctx context.Context, d *schema.ResourceData, me
 	}
 
 	d.SetId(serverList[0].ID)
-	if err := d.Set("os", serverList[0].Os); err != nil {
+	if err := d.Set("os", serverList[0].OS); err != nil {
 		return diag.Errorf("unable to set instance `os` read value: %v", err)
 	}
 	if err := d.Set("ram", serverList[0].RAM); err != nil {
@@ -260,7 +260,7 @@ func dataSourceVultrInstanceRead(ctx context.Context, d *schema.ResourceData, me
 	if err := d.Set("tags", serverList[0].Tags); err != nil {
 		return diag.Errorf("unable to set instance `tags` read value: %v", err)
 	}
-	if err := d.Set("os_id", serverList[0].OsID); err != nil {
+	if err := d.Set("os_id", serverList[0].OSID); err != nil {
 		return diag.Errorf("unable to set instance `os_id` read value: %v", err)
 	}
 	if err := d.Set("app_id", serverList[0].AppID); err != nil {
