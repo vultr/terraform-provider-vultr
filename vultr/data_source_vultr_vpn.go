@@ -149,5 +149,9 @@ func dataSourceVultrVPNRead(ctx context.Context, d *schema.ResourceData, meta in
 		return diag.Errorf("unable to set vpn `charges_monthly` read value: %v", err)
 	}
 
+	if err := d.Set("date_created", vpnList[0].DateCreated); err != nil {
+		return diag.Errorf("unable to set vpn `date_created` read value: %v", err)
+	}
+
 	return nil
 }
