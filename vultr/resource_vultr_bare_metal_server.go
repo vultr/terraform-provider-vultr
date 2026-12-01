@@ -224,7 +224,7 @@ func resourceVultrBareMetalServerCreate(ctx context.Context, d *schema.ResourceD
 	req := &govultr.BareMetalCreate{
 		Region:          d.Get("region").(string),
 		Plan:            d.Get("plan").(string),
-		StartupScriptID: d.Get("script_id").(string),
+		ScriptID:        d.Get("script_id").(string),
 		EnableIPv6:      govultr.BoolToBoolPtr(d.Get("enable_ipv6").(bool)),
 		Label:           d.Get("label").(string),
 		SSHKeyIDs:       keyIDs,
@@ -232,8 +232,8 @@ func resourceVultrBareMetalServerCreate(ctx context.Context, d *schema.ResourceD
 		ActivationEmail: govultr.BoolToBoolPtr(d.Get("activation_email").(bool)),
 		Hostname:        d.Get("hostname").(string),
 		ReservedIPv4:    d.Get("reserved_ipv4").(string),
-		PersistentPxe:   govultr.BoolToBoolPtr(d.Get("persistent_pxe").(bool)),
-		MdiskMode:       d.Get("mdisk_mode").(string),
+		PersistentPXE:   govultr.BoolToBoolPtr(d.Get("persistent_pxe").(bool)),
+		MDiskMode:       d.Get("mdisk_mode").(string),
 		UserScheme:      d.Get("user_scheme").(string),
 	}
 
@@ -251,7 +251,7 @@ func resourceVultrBareMetalServerCreate(ctx context.Context, d *schema.ResourceD
 	case "snapshot_id":
 		req.SnapshotID = snapshotID.(string)
 	case "os_id":
-		req.OsID = osID.(int)
+		req.OSID = osID.(int)
 	case "image_id":
 		req.ImageID = imageID.(string)
 	}
@@ -487,7 +487,7 @@ func resourceVultrBareMetalServerUpdate(ctx context.Context, d *schema.ResourceD
 		_, newVal := d.GetChange("os_id")
 
 		osID := newVal.(int)
-		req.OsID = osID
+		req.OSID = osID
 	}
 
 	if d.HasChange("vpc_id") {

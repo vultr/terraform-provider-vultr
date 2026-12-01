@@ -230,7 +230,7 @@ func dataSourceVultrInstancesRead(ctx context.Context, d *schema.ResourceData, m
 
 				serverList = append(serverList, map[string]interface{}{
 					"id":                server.ID,
-					"os":                server.Os,
+					"os":                server.OS,
 					"ram":               server.RAM,
 					"disk":              server.Disk,
 					"main_ip":           server.MainIP,
@@ -248,7 +248,7 @@ func dataSourceVultrInstancesRead(ctx context.Context, d *schema.ResourceData, m
 					"internal_ip":       server.InternalIP,
 					"kvm":               server.KVM,
 					"tags":              server.Tags,
-					"os_id":             server.OsID,
+					"os_id":             server.OSID,
 					"app_id":            server.AppID,
 					"image_id":          server.ImageID,
 					"snapshot_id":       server.SnapshotID,
