@@ -1,4 +1,37 @@
 # Changelog
+## [v2.34.0](https://github.com/vultr/terraform-provider-vultr/compare/v2.33.2...v2.34.0) (2026-12-01)
+### Bug Fixes
+* resource/database: Mark ferretdb_credentials as sensitive [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
+* resource/database: Mark password as sensitive [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
+* resource/database: Mark access_key as sensitive [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
+* resource/database_user: Mark password as sensitive [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
+* resource/database_user: Mark access_key as sensitive [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
+* resource/oidc_token: Mark refresh_token as sensitive [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
+* resource/oidc_token: Mark access_token as sensitive [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
+* resource/oidc_token: Mark id_token as sensitive [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
+* resource/organization_role_session: Mark token as sensitive [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
+* resource/users: Mark api_key as sensitive [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
+* resource/kubernetes: Fix node pool create vpc_only option [PR 825](https://github.com/vultr/terraform-provider-vultr/pull/825)
+* resource/kubernetes_node_pools: Fix create with vpc_only option [PR 825](https://github.com/vultr/terraform-provider-vultr/pull/825)
+* resource/vpn: Added new resource [PR 827](https://github.com/vultr/terraform-provider-vultr/pull/827)
+* data source/vpn: Added new data source [PR 827](https://github.com/vultr/terraform-provider-vultr/pull/827)
+* resouce/bare_metal_server: Add new status fields [PR 828](https://github.com/vultr/terraform-provider-vultr/pull/828)
+* data source/bare_metal_server: Add new status fields [PR 828](https://github.com/vultr/terraform-provider-vultr/pull/828)
+
+### Dependencies
+* Bump github.com/vultr/govultr/v3 from 3.33.2 to 3.34.0 [PR 814](https://github.com/vultr/terraform-provider-vultr/pull/814)
+* Bump github.com/hashicorp/terraform-plugin-sdk/v2 from 2.40.1 to 2.41.1 [PR 821](https://github.com/vultr/terraform-provider-vultr/pull/821)
+* Bump golang.org/x/mod from 0.42.0 to 0.43.0 [PR 818](https://github.com/vultr/terraform-provider-vultr/pull/818)
+* Bump golang.org/x/oauth2 from 0.37.0 to 0.38.0 [PR 816](https://github.com/vultr/terraform-provider-vultr/pull/816)
+* Bump go.yaml.in/yaml/v4 from 4.0.0-rc.6 to 4.0.0 [PR 815](https://github.com/vultr/terraform-provider-vultr/pull/815)
+* Update govultr from v3.34.0 to v3.35.0 [PR 826](https://github.com/vultr/terraform-provider-vultr/pull/826)
+
+### Clean Up
+* resource/reverse_ipv4: Remove broken test [PR 817](https://github.com/vultr/terraform-provider-vultr/pull/817)
+
+### New Contributors
+* @lbarrosby made their first contribution in [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
+
 ## [v2.33.2](https://github.com/vultr/terraform-provider-vultr/compare/v2.33.1...v2.33.2) (2026-10-14)
 ### Bug Fixes
 * resource/kubernetes_node_pool: No longer always include tag & quantity in all updates [PR 803](https://github.com/vultr/terraform-provider-vultr/pull/803)
