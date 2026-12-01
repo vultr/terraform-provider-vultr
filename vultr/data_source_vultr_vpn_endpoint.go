@@ -42,8 +42,9 @@ func dataSourceVultrVPNEndpoint() *schema.Resource {
 				},
 			},
 			"pre_shared_key": {
-				Type:     schema.TypeString,
-				Computed: true,
+				Type:      schema.TypeString,
+				Computed:  true,
+				Sensitive: true,
 			},
 			"remote_identifier": {
 				Type:     schema.TypeString,
