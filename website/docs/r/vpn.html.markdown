@@ -41,7 +41,6 @@ The following arguments are supported:
 
 * `vpc_id` - (Required) The ID of an existing VPC with a NAT gateway attached to it.
 * `nat_gateway_id` - (Required) The ID of the NAT gateway.
-* `region` - (Required) The ID of the region in which to create the VPN.
 * `protocol` - (Required) The protocol used to initialize the VPN. Must be one of: `wireguard`; `openvpn`; `ipsec`.
 * `subnet` - (Optional) The IPv4 subnet to be used when creating the VPN.
 * `subnet_prefix` - (Optional) The number of bits for the subnet mask. Example: 24
@@ -53,7 +52,6 @@ The following attributes are exported:
 * `id` - ID of the VPN.
 * `vpc_id` - The ID of an existing VPC with a NAT gateway attached to it.
 * `nat_gateway_id` - The ID of the NAT gateway.
-* `region` - The ID of the region in which to create the VPN.
 * `protocol` - The protocol used to initialize the VPN. Must be one of: `wireguard`; `openvpn`; `ipsec`.
 * `subnet` - The IPv4 subnet to be used when creating the VPN.
 * `subnet_prefix` - The number of bits for the subnet mask. Example: 24
