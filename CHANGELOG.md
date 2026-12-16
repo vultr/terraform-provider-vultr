@@ -1,4 +1,8 @@
 # Changelog
+## [v2.34.1](https://github.com/vultr/terraform-provider-vultr/compare/v2.34.0...v2.34.1) (2026-12-16)
+### Dependencies
+* Update govultr from v3.35.0 to v3.35.1 [PR 831](https://github.com/vultr/terraform-provider-vultr/pull/831)
+
 ## [v2.34.0](https://github.com/vultr/terraform-provider-vultr/compare/v2.33.2...v2.34.0) (2026-12-01)
 ### Bug Fixes
 * resource/database: Mark ferretdb_credentials as sensitive [PR 811](https://github.com/vultr/terraform-provider-vultr/pull/811)
