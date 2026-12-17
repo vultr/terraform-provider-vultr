@@ -21,7 +21,7 @@ jobs:
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v8
         with:
-          version: "v2.16"
+          version: "latest"
           args: "vultr/..."
 
   Go-Fmt:
