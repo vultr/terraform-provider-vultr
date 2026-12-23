@@ -56,6 +56,7 @@ The following attributes are exported:
 * `attached_instances` - Array of instances that are currently attached to the load balancer.
 * `status` - Current status for the load balancer
 * `ipv4` - IPv4 address for your load balancer.
+* `reserved_ipv4` - The ID of the reserved IPv4 used by the load balancer.
 * `ipv6` - IPv6 address for your load balancer.
 * `health_check` - Defines the way load balancers should check for health. The configuration of a `health_check` is listed below.
 * `forwarding_rules` - Defines the forwarding rules for a load balancer. The configuration of a `forwarding_rules` is listened below.

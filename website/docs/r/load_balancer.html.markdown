@@ -56,6 +56,7 @@ The follow arguments are supported:
 * `auto_ssl_domain` - (Optional) The auto SSL domain configuration for a load balancer. This can be a root domain (example.com) or include a subdomain (sub.example.com).
 * `private_network` (Optional) (Deprecated: use `vpc` instead) A private network ID that the load balancer should be attached to.
 * `vpc` (Optional)- A VPC ID that the load balancer should be attached to.
+* `reserved_ipv4` - (Optional) The ID of a reserved IPv4 to use for the load balancer instead of a new IP. The reserved IP is kept when the load balancer is deleted. Can only be set on create; changing it will recreate the load balancer.
 
 `ssl` (Optional) block supports the following elements:
 * `private_key` - (Required) The SSL certificates private key.
@@ -103,6 +104,7 @@ The following attributes are exported:
 * `attached_instances` - Array of instances that are currently attached to the load balancer.
 * `status` - Current status for the load balancer
 * `ipv4` - IPv4 address for your load balancer.
+* `reserved_ipv4` - The ID of the reserved IPv4 used by the load balancer.
 * `ipv6` - IPv6 address for your load balancer.
 * `private_network` - (Deprecated: use `vpc` instead) Defines the private network the load balancer is attached to.
 * `vpc` - Defines the VPC the load balancer is attached to.
