@@ -76,6 +76,10 @@ func dataSourceVultrLoadBalancer() *schema.Resource {
 				Type:     schema.TypeString,
 				Computed: true,
 			},
+			"reserved_ipv4": {
+				Type:     schema.TypeString,
+				Computed: true,
+			},
 			"ipv6": {
 				Type:     schema.TypeString,
 				Computed: true,
@@ -186,6 +190,9 @@ func dataSourceVultrLoadBalancerRead(ctx context.Context, d *schema.ResourceData
 	}
 	if err := d.Set("ipv4", lbList[0].IPV4); err != nil {
 		return diag.Errorf("unable to set load_balancer `ipv4` read value: %v", err)
+	}
+	if err := d.Set("reserved_ipv4", lbList[0].ReservedIPV4); err != nil {
+		return diag.Errorf("unable to set load_balancer `reserved_ipv4` read value: %v", err)
 	}
 	if err := d.Set("ipv6", lbList[0].IPV6); err != nil {
 		return diag.Errorf("unable to set load_balancer `ipv6` read value: %v", err)

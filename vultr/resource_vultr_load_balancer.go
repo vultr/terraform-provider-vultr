@@ -81,7 +81,14 @@ func resourceVultrLoadBalancerStateUpgradeV0ToV1(ctx context.Context, rawState m
 
 func resourceVultrLoadBalancerV1() map[string]*schema.Schema {
 	schemaV0 := resourceVultrLoadBalancerV0().Schema
-	schemaV1 := map[string]*schema.Schema{}
+	schemaV1 := map[string]*schema.Schema{
+		"reserved_ipv4": {
+			Type:     schema.TypeString,
+			Optional: true,
+			Computed: true,
+			ForceNew: true,
+		},
+	}
 
 	schemaGlobalRegions := map[string]*schema.Schema{
 		"global_regions": {
@@ -423,6 +430,7 @@ func resourceVultrLoadBalancerCreate(ctx context.Context, d *schema.ResourceData
 		HTTP2:              http2,
 		HTTP3:              http3,
 		Nodes:              d.Get("nodes").(int),
+		ReservedIPV4:       d.Get("reserved_ipv4").(string),
 		ProxyProtocol:      govultr.BoolToBoolPtr(d.Get("proxy_protocol").(bool)),
 		BalancingAlgorithm: d.Get("balancing_algorithm").(string),
 		FirewallRules:      fwrMap,
@@ -562,6 +570,9 @@ func resourceVultrLoadBalancerRead(ctx context.Context, d *schema.ResourceData, 
 	}
 	if err := d.Set("ipv4", lb.IPV4); err != nil {
 		return diag.Errorf("unable to set resource load_balancer `ipv4` read value: %v", err)
+	}
+	if err := d.Set("reserved_ipv4", lb.ReservedIPV4); err != nil {
+		return diag.Errorf("unable to set resource load_balancer `reserved_ipv4` read value: %v", err)
 	}
 	if err := d.Set("ipv6", lb.IPV6); err != nil {
 		return diag.Errorf("unable to set resource load_balancer `ipv6` read value: %v", err)
