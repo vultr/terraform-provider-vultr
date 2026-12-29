@@ -57,7 +57,7 @@ func dataSourceVultrVPCRead(ctx context.Context, d *schema.ResourceData, meta in
 		}
 
 		for _, n := range vpcs {
-			// we need convert the a struct INTO a map so we can easily manipulate the data here
+			// we need to convert the struct INTO a map so we can easily manipulate the data here
 			sm, err := structToMap(n)
 
 			if err != nil {

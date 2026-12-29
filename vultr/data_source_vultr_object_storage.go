@@ -74,7 +74,7 @@ func dataSourceVultrObjectStorageRead(ctx context.Context, d *schema.ResourceDat
 		}
 
 		for _, n := range objectStorages {
-			// we need convert the a struct INTO a map so we can easily manipulate the data here
+			// we need to convert the struct INTO a map so we can easily manipulate the data here
 			sm, err := structToMap(n)
 
 			if err != nil {

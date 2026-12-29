@@ -218,7 +218,7 @@ func dataSourceVultrDatabaseRead(ctx context.Context, d *schema.ResourceData, me
 	}
 
 	for s := range databases {
-		// we need convert the a struct INTO a map so we can easily manipulate the data here
+		// we need to convert the struct INTO a map so we can easily manipulate the data here
 		sm, err := structToMap(databases[s])
 
 		if err != nil {

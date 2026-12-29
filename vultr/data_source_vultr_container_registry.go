@@ -68,7 +68,7 @@ func dataSourceVultrContainerRegistryRead(ctx context.Context, d *schema.Resourc
 		}
 
 		for _, u := range crs {
-			// we need convert the a struct INTO a map so we can easily manipulate the data here
+			// we need to convert the struct INTO a map so we can easily manipulate the data here
 			sm, err := structToMap(u)
 			if err != nil {
 				return diag.FromErr(err)

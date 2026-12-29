@@ -177,7 +177,7 @@ func dataSourceVultrInstanceRead(ctx context.Context, d *schema.ResourceData, me
 		}
 
 		for _, s := range servers {
-			// we need convert the a struct INTO a map so we can easily manipulate the data here
+			// we need to convert the struct INTO a map so we can easily manipulate the data here
 			sm, err := structToMap(s)
 
 			if err != nil {

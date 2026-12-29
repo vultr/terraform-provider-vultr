@@ -62,7 +62,7 @@ func dataSourceVultrApplicationRead(ctx context.Context, d *schema.ResourceData,
 		}
 
 		for _, a := range apps {
-			// we need convert the a struct INTO a map so we can easily manipulate the data here
+			// we need to convert the struct INTO a map so we can easily manipulate the data here
 			sm, err := structToMap(a)
 
 			if err != nil {

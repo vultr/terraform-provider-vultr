@@ -67,7 +67,7 @@ func dataSourceVultrUserRead(ctx context.Context, d *schema.ResourceData, meta i
 		}
 
 		for _, u := range users {
-			// we need convert the a struct INTO a map so we can easily manipulate the data here
+			// we need to convert the struct INTO a map so we can easily manipulate the data here
 			sm, err := structToMap(u)
 			if err != nil {
 				return diag.FromErr(err)

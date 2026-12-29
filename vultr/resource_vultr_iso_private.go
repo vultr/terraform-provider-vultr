@@ -77,7 +77,7 @@ func resourceVultrIsoCreate(ctx context.Context, d *schema.ResourceData, meta in
 	_, err = waitForIsoAvailable(ctx, d, "complete", []string{"pending"}, "status", meta)
 	if err != nil {
 		return diag.Errorf(
-			"error while waiting for ISO %s detach to be completed: %s", d.Id(), err)
+			"error while waiting for ISO %s creation to be completed: %s", d.Id(), err)
 	}
 
 	return resourceVultrIsoRead(ctx, d, meta)

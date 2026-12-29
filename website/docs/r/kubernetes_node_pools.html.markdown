@@ -70,12 +70,12 @@ The follow arguments are supported:
 
 `labels` - (Optional) A list of labels to apply to the nodes in the node pool with these fields:
 
-* `key` - (Required) The key definining the label for kubernetes.
+* `key` - (Required) The key defining the label for kubernetes.
 * `value` - (Required) The value of the label for kubernetes.
 
 `taints` - (Optional) A list of taints to apply to the nodes in the node pool with these fields: 
 
-* `key` - (Required) The key definining the taint for kubernetes.
+* `key` - (Required) The key defining the taint for kubernetes.
 * `value` - (Required) The value of the taint for kubernetes.
 * `effect` - (Required) The effect of the taint for kubernetes.  Must be one of `NoSchedule`, `PreferNoSchedule` or `NoExecute`.
 
@@ -100,13 +100,13 @@ The following attributes are exported:
 `labels` - A list of labels applied to the nodes in the node pool with these fields:
 
 * `id` - The ID of the label.
-* `key` - The key definining the label for kubernetes.
+* `key` - The key defining the label for kubernetes.
 * `value` - The value of the label for kubernetes.
 
 `taints` - A list of taints to apply to the nodes in the node pool with these fields: 
 
 * `id` - The ID of the taint.
-* `key` - The key definining the taint for kubernetes.
+* `key` - The key defining the taint for kubernetes.
 * `value` - The value of the taint for kubernetes.
 * `effect` - The effect of the taint for kubernetes. 
 
