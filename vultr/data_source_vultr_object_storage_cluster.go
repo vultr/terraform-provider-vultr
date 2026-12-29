@@ -53,7 +53,7 @@ func dataSourceVultrObjectStorageClustersRead(ctx context.Context, d *schema.Res
 		}
 
 		for _, a := range clusters {
-			// we need convert the  struct INTO a map allowing for easy manipulation of the data here
+			// we need to convert the struct INTO a map allowing for easy manipulation of the data here
 			sm, err := structToMap(a)
 
 			if err != nil {

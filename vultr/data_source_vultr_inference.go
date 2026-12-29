@@ -47,7 +47,7 @@ func dataSourceVultrInferenceRead(ctx context.Context, d *schema.ResourceData, m
 	}
 
 	for s := range inferenceSubs {
-		// we need convert the a struct INTO a map so we can easily manipulate the data here
+		// we need to convert the struct INTO a map so we can easily manipulate the data here
 		sm, err := structToMap(inferenceSubs[s])
 
 		if err != nil {

@@ -24,7 +24,7 @@ resource "vultr_nat_gateway" "my_nat_gateway" {
 
 ## Argument Reference
 
-~> Updating the VPC ID will cause a `force new`. This behavior is in place because a NAT Gateway cannot be moved from one VPC to another. Addtionally, a VPC network can only have a single NAT Gateway attached to it.
+~> Updating the VPC ID will cause a `force new`. This behavior is in place because a NAT Gateway cannot be moved from one VPC to another. Additionally, a VPC network can only have a single NAT Gateway attached to it.
 
 The following arguments are supported:
 

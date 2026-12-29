@@ -41,7 +41,7 @@ The following arguments are supported:
 The following attributes are exported:
 
 * `attached_instances` - A list of instance IDs currently attached to the virtual file system storage.
-* `attachments` - A list of attchment states for instances currently attached to the virtual file system storage.
+* `attachments` - A list of attachment states for instances currently attached to the virtual file system storage.
 * `charges` - The current pending charges for the virtual file system storage subscription in USD.
 * `cost` - The cost per month of the virtual file system storage subscription in USD.
 * `date_created` - The date the virtual file system storage subscription was added to your Vultr account.
